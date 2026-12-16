@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EMI Calculator | Credit Samadhaan</title>
+  <meta name="description" content="Calculate your monthly loan EMI from amount, interest rate and tenure.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="https://creditsamadhaan.com/" aria-label="Credit Samadhaan home">
+        <span class="logo-mark">CS</span>
+        <span class="logo-text">Credit Samadhaan<small>We Fix Credit Score</small></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="https://creditsamadhaan.com/our-network/about/">About</a>
+        <a href="https://creditsamadhaan.com/services/">Services</a>
+        <a href="https://creditsamadhaan.com/blogs/">Blog</a>
+        <a href="https://creditsamadhaan.com/faq/">FAQ</a>
+        <a href="https://creditsamadhaan.com/contact/">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-outline" href="https://creditsamadhaan.com/kendra/">Become a Partner</a>
+        <a class="btn btn-primary" href="https://creditsamadhaan.com/contact/">Repair My Score</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>EMI Calculator</h1>
+      <p>Know your monthly instalment before you borrow. Enter the loan amount, interest rate and tenure.</p>
+    </div>
+  </section>
+
+  <main class="container calc-grid">
+    <section class="card" aria-label="Loan details">
+      <h2>Loan details</h2>
+
+      <div class="row">
+        <label for="amount">Loan amount (₹)</label>
+        <input id="amount" type="number" inputmode="decimal" min="1" step="any" value="500000">
+        <p class="err" id="err-amount"></p>
+      </div>
+
+      <div class="row">
+        <label for="rate">Interest rate (% per year)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" max="100" step="any" value="10.5">
+        <p class="err" id="err-rate"></p>
+      </div>
+
+      <div class="row">
+        <label for="tenure">Tenure</label>
+        <div class="field">
+          <input id="tenure" type="number" inputmode="numeric" min="1" step="1" value="5">
+          <select id="unit" aria-label="Tenure unit">
+            <option value="years" selected>Years</option>
+            <option value="months">Months</option>
+          </select>
+        </div>
+        <p class="err" id="err-tenure"></p>
+      </div>
+    </section>
+
+    <section class="card result" aria-live="polite" aria-label="Result">
+      <p class="result-label">Your monthly EMI</p>
+      <div class="emi" id="emi">–</div>
+
+      <dl class="breakdown">
+        <dt>Principal amount</dt><dd id="principal">–</dd>
+        <dt>Total interest</dt><dd id="interest">–</dd>
+        <dt>Total payment</dt><dd id="total">–</dd>
+      </dl>
+
+      <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+      <div class="legend"><span id="pct-p"></span><span id="pct-i"></span></div>
+    </section>
+  </main>
+
+  <section class="container">
+    <p class="note">
+      EMI = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1), where P is the loan amount,
+      r is the monthly rate (annual rate ÷ 12 ÷ 100) and n is the number of months.
+      This is an estimate; your lender's figure may differ slightly. No one can guarantee a loan approval or credit score.
+    </p>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Credit Samadhaan</strong>
+        <p>502, Shagun Tower, AB Road, Vijay Nagar, Indore, Madhya Pradesh 452010</p>
+        <p><a href="tel:7587557470">7587557470</a> · <a href="mailto:info@creditsamadhaan.com">info@creditsamadhaan.com</a></p>
+      </div>
+      <div>
+        <strong>Stay safe</strong>
+        <p>Credit Samadhaan never asks for payment through individuals or unofficial platforms.
+          <a href="https://creditsamadhaan.com/fraud-alert-disclaimer/">Read the fraud alert</a></p>
+      </div>
+    </div>
+    <div class="copy">© 2026 Samadhaan Credit Consultancy Pvt. Ltd. Sample task project.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
